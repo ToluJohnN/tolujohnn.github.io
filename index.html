@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tolulope Awoyinka | Data Analyst Portfolio</title>
+
+<!--
+  =====================================================================
+  WELCOME! This whole website lives inside this ONE file.
+  You do not need to know how to code to update it — just search for
+  the word "EDIT" (Ctrl+F / Cmd+F) and you'll jump straight to every
+  spot you're allowed to change. Everything else you can leave alone.
+  =====================================================================
+-->
+
+<!-- Google Fonts: Source Sans 3 (body text) + Source Serif 4 (headings) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome icons (for the social/nav icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  /* =====================================================================
+     COLOURS & FONTS — change the accent colour here and it updates
+     everywhere on the site automatically.
+     ===================================================================== */
+  :root{
+    --accent: #5e81ac;         /* EDIT: change this hex code to re-theme the whole site */
+    --text-dark: #2b2f36;
+    --text-light: #6b7280;
+    --bg-white: #ffffff;
+    --bg-soft: #f7f8fa;
+    --border: #e7e9ec;
+    --sidebar-width: 260px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-white);
+    line-height: 1.6;
+    padding-left: var(--sidebar-width);
+  }
+
+  h1, h2, h3{
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  a{ text-decoration:none; color: inherit; }
+
+  img{ max-width:100%; display:block; }
+
+  /* =====================================================================
+     TOP HEADER BAR
+     ===================================================================== */
+  .top-header{
+    position: fixed;
+    top:0;
+    left: var(--sidebar-width);
+    right:0;
+    height:64px;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 0 32px;
+    z-index: 100;
+  }
+
+  .top-header .logo{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:1.2rem;
+    color: var(--accent);
+    letter-spacing:0.5px;
+  }
+
+  .top-header .social-icons a{
+    margin-left:18px;
+    color: var(--text-light);
+    font-size:1.05rem;
+    transition: color .2s;
+  }
+  .top-header .social-icons a:hover{ color: var(--accent); }
+
+  /* =====================================================================
+     FIXED LEFT SIDEBAR
+     ===================================================================== */
+  .sidebar{
+    position: fixed;
+    top:0;
+    left:0;
+    width: var(--sidebar-width);
+    height:100vh;
+    background: var(--text-dark);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding: 40px 28px;
+    z-index: 200;
+  }
+
+  .sidebar .profile-block{
+    text-align:center;
+  }
+
+  .sidebar h1.name{
+    font-size:1.4rem;
+    color:#fff;
+    margin-bottom:6px;
+  }
+
+  .sidebar p.job-title{
+    font-size:0.9rem;
+    color:#b9c2cf;
+    margin-bottom:32px;
+  }
+
+  .sidebar nav ul{
+    list-style:none;
+  }
+
+  .sidebar nav ul li{
+    margin-bottom:14px;
+  }
+
+  .sidebar nav ul li a{
+    display:block;
+    font-size:0.95rem;
+    color:#d7dce3;
+    padding:8px 12px;
+    border-radius:6px;
+    transition: background .2s, color .2s;
+  }
+
+  .sidebar nav ul li a:hover,
+  .sidebar nav ul li a.active{
+    background: var(--accent);
+    color:#fff;
+  }
+
+  .sidebar .social-icons{
+    text-align:center;
+  }
+
+  .sidebar .social-icons a{
+    display:inline-block;
+    width:36px;
+    height:36px;
+    line-height:36px;
+    text-align:center;
+    border-radius:50%;
+    border:1px solid #3d4450;
+    color:#d7dce3;
+    margin:0 4px;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+
+  .sidebar .social-icons a:hover{
+    background: var(--accent);
+    border-color: var(--accent);
+    color:#fff;
+  }
+
+  /* =====================================================================
+     BANNER / ABOUT SECTION
+     ===================================================================== */
+  .banner{
+    margin-top:64px; /* clears the fixed top header */
+    min-height: calc(100vh - 64px);
+    display:flex;
+    align-items:center;
+    padding: 60px 60px;
+    gap:60px;
+    flex-wrap:wrap;
+    background: var(--bg-soft);
+  }
+
+  .banner .bio-content{
+    flex:1 1 420px;
+  }
+
+  .banner .bio-content span.eyebrow{
+    color: var(--accent);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:0.8rem;
+  }
+
+  .banner .bio-content h2{
+    font-size:2.4rem;
+    margin: 10px 0 20px;
+  }
+
+  .banner .bio-content p{
+    color: var(--text-light);
+    font-size:1.05rem;
+    max-width:520px;
+    margin-bottom:26px;
+  }
+
+  .btn{
+    display:inline-block;
+    background: var(--accent);
+    color:#fff;
+    padding:12px 28px;
+    border-radius:6px;
+    font-weight:600;
+    font-size:0.95rem;
+    transition: opacity .2s, transform .2s;
+    border:none;
+    cursor:pointer;
+  }
+  .btn:hover{ opacity:0.88; transform: translateY(-2px); }
+
+  .banner .photo-wrap{
+    flex:0 0 auto;
+    display:flex;
+    justify-content:center;
+  }
+
+  .banner .photo-wrap .circle-photo{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    background: #dfe4ea; /* shows as a soft grey circle if no photo is added yet */
+  }
+
+  .banner .photo-wrap .circle-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* =====================================================================
+     SECTION SHARED STYLES
+     ===================================================================== */
+  section.page-section{
+    padding: 90px 60px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  .section-heading{
+    text-align:center;
+    margin-bottom:56px;
+  }
+
+  .section-heading span.eyebrow{
+    color: var(--accent);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:0.8rem;
+  }
+
+  .section-heading h2{
+    font-size:2rem;
+    margin-top:8px;
+  }
+
+  /* =====================================================================
+     PROJECTS GRID
+     ===================================================================== */
+  .projects-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:32px;
+  }
+
+  .project-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition: transform .25s, box-shadow .25s;
+  }
+
+  .project-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+  }
+
+  .project-card .project-image{
+    width:100%;
+    height:190px;
+    background: var(--bg-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#aeb4bc;
+    font-size:2rem;
+    overflow:hidden;
+  }
+
+  .project-card .project-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .project-card .project-body{
+    padding:22px 22px 26px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+
+  .project-card h3{
+    font-size:1.15rem;
+    margin-bottom:10px;
+  }
+
+  .project-card p{
+    color: var(--text-light);
+    font-size:0.92rem;
+    margin-bottom:20px;
+    flex:1;
+  }
+
+  .project-card .btn{
+    align-self:flex-start;
+    padding:10px 22px;
+    font-size:0.85rem;
+  }
+
+  /* =====================================================================
+     CONTACT SECTION
+     ===================================================================== */
+  .contact-section{
+    background: var(--bg-soft);
+  }
+
+  .contact-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:28px;
+    text-align:center;
+  }
+
+  .contact-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:36px 20px;
+  }
+
+  .contact-card i{
+    font-size:1.6rem;
+    color: var(--accent);
+    margin-bottom:14px;
+  }
+
+  .contact-card h3{
+    font-size:1rem;
+    margin-bottom:8px;
+  }
+
+  .contact-card p, .contact-card a{
+    color: var(--text-light);
+    font-size:0.95rem;
+    word-break:break-word;
+  }
+
+  .contact-card a:hover{ color: var(--accent); }
+
+  /* =====================================================================
+     FOOTER
+     ===================================================================== */
+  footer{
+    text-align:center;
+    padding:30px;
+    color: var(--text-light);
+    font-size:0.85rem;
+    border-top:1px solid var(--border);
+  }
+
+  /* =====================================================================
+     RESPONSIVE — sidebar collapses to a top bar on small screens
+     ===================================================================== */
+  @media (max-width: 900px){
+    .projects-grid, .contact-grid{
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px){
+    :root{ --sidebar-width: 0px; }
+
+    body{ padding-left:0; }
+
+    .sidebar{
+      position: relative;
+      width:100%;
+      height:auto;
+      flex-direction:column;
+      padding:24px;
+    }
+
+    .sidebar .social-icons{ margin-top:24px; }
+
+    .top-header{
+      left:0;
+      position: sticky;
+    }
+
+    .banner{
+      margin-top:0;
+      flex-direction:column-reverse;
+      text-align:center;
+      padding:50px 24px;
+    }
+
+    .banner .bio-content p{ margin-left:auto; margin-right:auto; }
+
+    section.page-section{ padding:60px 24px; }
+
+    .projects-grid, .contact-grid{
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR — name, title, nav links, social icons
+       EDIT: your name, job title and nav links live here.
+       ===================================================================== -->
+  <aside class="sidebar">
+    <div class="profile-block">
+      <!-- EDIT: your name -->
+      <h1 class="name">Tolulope Awoyinka</h1>
+      <!-- EDIT: your job title / tagline -->
+      <p class="job-title">Data Analyst skilled in Excel, SQL, Power BI &amp; Python</p>
+
+      <nav>
+        <ul>
+          <!-- These links point to the sections below (id="about", id="projects", id="contact").
+               If you rename a section's id, update the matching href here too. -->
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- EDIT: social icons — replace the "#" with your real profile URLs.
+         To add a new icon, copy one <a>...</a> line and change the icon class
+         (browse icons free at https://fontawesome.com/icons). -->
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/tolulope-awoyinka-9b8561150?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="mailto:oluawo828@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="#" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       TOP HEADER BAR — logo + social icons
+       EDIT: change "Portfolio" to any text/logo you like.
+       ===================================================================== -->
+  <header class="top-header">
+    <div class="logo">Portfolio</div>
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/tolulope-awoyinka-9b8561150?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="mailto:oluawo828@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="#" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       BANNER / ABOUT SECTION — bio on the left, circular photo on the right
+       ===================================================================== -->
+  <section class="banner" id="about">
+    <div class="bio-content">
+      <span class="eyebrow">Welcome</span>
+      <!-- EDIT: your name shown as the big banner heading -->
+      <h2>Hi, I'm Tolulope Awoyinka</h2>
+      <!-- EDIT: your bio paragraph -->
+      <p>
+        I'm a proven data analyst with a background in health, sales and customer
+        relationship management. I excel using tools like Excel, Power BI, SQL and
+        Python, and I'm open to freelance roles.
+      </p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+
+    <div class="photo-wrap">
+      <!--
+        EDIT YOUR PROFILE PHOTO HERE:
+        1. Put your photo file inside the "images" folder next to this file
+           (for example: images/profile.jpg).
+        2. Change the src="images/profile.jpg" below to match your file name.
+        3. If you leave this as-is with no photo added, you'll just see a
+           plain grey circle placeholder — that's expected until you add one.
+      -->
+      <div class="circle-photo">
+        <img src="images/profile.jpg" alt="Tolulope Awoyinka profile photo"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PROJECTS SECTION — 3-column card grid
+       EDIT: this whole <section> holds your project cards.
+       ===================================================================== -->
+  <section class="page-section" id="projects">
+    <div class="section-heading">
+      <span class="eyebrow">My Work</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <!--
+        =================================================================
+        ONE PROJECT CARD — copy this ENTIRE <div class="project-card">...
+        </div> block and paste it again inside .projects-grid to add
+        another project. The grid will automatically re-arrange itself
+        (3 per row on desktop, fewer on smaller screens).
+
+        Things you can change inside a card:
+        1. PROJECT IMAGE  -> change src="images/project1.jpg" below to
+           your own image file placed inside the images/ folder.
+        2. PROJECT TITLE  -> edit the text inside the <h3> tag.
+        3. DESCRIPTION     -> edit the text inside the <p> tag.
+        4. PROJECT LINK    -> change href="#" on the "View Project"
+           button to your real project URL (e.g. a GitHub repo,
+           live dashboard, or Google Drive link).
+        =================================================================
+      -->
+      <div class="project-card">
+        <div class="project-image">
+          <!-- EDIT: project image (put file in images/ folder, then update src) -->
+          <img src="images/project1.jpg" alt="Sales Performance Dashboard preview"
+               onerror="this.parentElement.innerHTML='<i class=&quot;fa-solid fa-chart-column&quot;></i>'">
+        </div>
+        <div class="project-body">
+          <!-- EDIT: project title -->
+          <h3>Sales Performance Dashboard</h3>
+          <!-- EDIT: project description -->
+          <p>
+            An interactive Power BI dashboard analysing regional sales trends,
+            customer segments and revenue growth to support data-driven
+            decision-making.
+          </p>
+          <!-- EDIT: project link — replace "#" with the real URL -->
+          <a href="#" class="btn" target="_blank" rel="noopener">View Project</a>
+        </div>
+      </div>
+      <!-- END of project card 1. Copy above block to duplicate. -->
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CONTACT SECTION — email, LinkedIn, location
+       EDIT: your contact details live here.
+       ===================================================================== -->
+  <section class="page-section contact-section" id="contact">
+    <div class="section-heading">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Contact</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <i class="fa-solid fa-envelope"></i>
+        <h3>Email</h3>
+        <!-- EDIT: your email address -->
+        <a href="mailto:oluawo828@gmail.com">oluawo828@gmail.com</a>
+      </div>
+
+      <div class="contact-card">
+        <i class="fa-brands fa-linkedin-in"></i>
+        <h3>LinkedIn</h3>
+        <!-- EDIT: your LinkedIn URL -->
+        <a href="https://www.linkedin.com/in/tolulope-awoyinka-9b8561150?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener">Tolulope Awoyinka</a>
+      </div>
+
+      <div class="contact-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <h3>Location</h3>
+        <!-- EDIT: your location -->
+        <p>Lagos, Nigeria</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+       EDIT: copyright name/year if needed. The year updates automatically
+       via the small script at the bottom of this file.
+       ===================================================================== -->
+  <footer>
+    <p>&copy; <span id="year"></span> Tolulope Awoyinka. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Auto-fills the current year in the footer so you never have to update it.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Highlights the active nav link in the sidebar as you scroll (nice-to-have,
+    // no need to touch this).
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.sidebar nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 100;
+        if (window.scrollY >= top) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+
+</body>
+</html>
